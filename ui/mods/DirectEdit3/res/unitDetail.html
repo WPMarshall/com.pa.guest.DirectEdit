@@ -1,0 +1,178 @@
+<div>
+	<table class="dEdit_tabSelect">
+		<tr>
+			<!-- ko foreach: dEdit.display.secondary.unitDetailTabs.tabs -->
+			<td class="dEdit_tab" data-bind="text: label, css: {dEdit_selectedTab: isSelected()}, click: $root.dEdit.display.secondary.unitDetailTabs.selectTab"></td>
+			<!-- /ko -->
+			<td class="dEdit_hide" data-bind="click: dEdit.display.secondary.hide">X</td>
+		</tr>
+	</table>
+	<div class="dEdit_tabContent dEdit_spawnBox dEdit_itemDetail">
+		<div data-bind="visible: dEdit.display.secondary.unitDetailTabs.tabs()[0].isSelected">
+			<div class="dEdit_itemProperties">
+				<table data-bind="visible: dEdit.currentSpec.unitList.selectionManager.items().length === 1">
+					<tr>
+						<td>Unit spec</td>
+						<td class="dEdit_inputCell"><input type="text" data-bind="valueUpdate: 'afterkeydown', value: dEdit.currentSpec.unitList.selectionManager.current().unit_spec"></input></td>
+					</tr>
+					<tr>
+						<td>Army</td>
+						<td class="dEdit_inputCell"><input type="number" step="1" data-bind="valueUpdate: 'afterkeydown', value: dEdit.currentSpec.unitList.selectionManager.current().army, attr: { title: '0.. = player slot, -1 = docile map army, -2 = hostile map army' }"></input></td>
+					</tr>
+					<tr>
+						<td>HP fraction</td>
+						<td class="dEdit_inputCell"><input type="number" min="-1" max="1" step="0.05" data-bind="valueUpdate: 'afterkeydown', value: dEdit.currentSpec.unitList.selectionManager.current().hp_fraction, attr: { title: '1 = full health, 0..1 = spawns damaged, -1..0 = spawns as wreckage' }"></input></td>
+					</tr>
+					<tr>
+						<td>Twin group</td>
+						<td class="dEdit_inputCell"><input type="number" min="0" step="1" data-bind="valueUpdate: 'afterkeydown', value: dEdit.currentSpec.unitList.selectionManager.current().twin_id, attr: { title: '0 = not in a symmetry group' }"></input></td>
+					</tr>
+					<tr>
+						<td>Twin slot</td>
+						<td class="dEdit_inputCell"><input type="number" min="0" step="1" data-bind="valueUpdate: 'afterkeydown', value: dEdit.currentSpec.unitList.selectionManager.current().twin_slot, attr: { title: '0 = lead; k = symmetry element k' }"></input></td>
+					</tr>
+					<tr>
+						<td>Position<span class="dEdit_xyz">(x)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.currentSpec.unitList.selectionManager.current().pos[0]"></input></td>
+					</tr>
+					<tr>
+						<td><span class="dEdit_xyz">(y)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.currentSpec.unitList.selectionManager.current().pos[1]"></input></td>
+					</tr>
+					<tr>
+						<td><span class="dEdit_xyz">(z)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.currentSpec.unitList.selectionManager.current().pos[2]"></input></td>
+					</tr>
+					<tr>
+						<td>Orient<span class="dEdit_xyz">(x)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.currentSpec.unitList.selectionManager.current().orient[0]"></input></td>
+					</tr>
+					<tr>
+						<td><span class="dEdit_xyz">(y)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.currentSpec.unitList.selectionManager.current().orient[1]"></input></td>
+					</tr>
+					<tr>
+						<td><span class="dEdit_xyz">(z)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.currentSpec.unitList.selectionManager.current().orient[2]"></input></td>
+					</tr>
+					<tr>
+						<td><span class="dEdit_xyz">(w)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.currentSpec.unitList.selectionManager.current().orient[3]"></input></td>
+					</tr>
+				</table>
+				<div class="dEdit_note" data-bind="visible: dEdit.currentSpec.unitList.selectionManager.items().length > 1">
+					<span data-bind="text: dEdit.currentSpec.unitList.selectionManager.items().length"></span> units selected. Changes will be applied to all selected units.
+				</div>
+			</div>
+			<div class="dEdit_buttonTable">
+				<table>
+					<tr>
+						<td style="text-align:right"><button data-bind="click: dEdit.currentSpec.unitList.selectionManager.cloneAll">Clone</button></td>
+						<td style="text-align:left"><button data-bind="click: dEdit.currentSpec.unitList.selectionManager.removeAll">Delete</button></td>
+					</tr>
+					<tr>
+						<td style="text-align:right"><button data-bind="click: dEdit.currentSpec.unitList.selectionManager.shiftUpAll">Shift up</button></td>
+						<td style="text-align:left"><button data-bind="click: dEdit.currentSpec.unitList.selectionManager.shiftDownAll">Shift down</button></td>
+					</tr>
+					<tr>
+						<td style="text-align:right"><button data-bind="click: dEdit.currentSpec.unitList.selectionManager.joinUp, enable: dEdit.currentSpec.unitList.selectionManager.items().length > 1">Join up</button></td>
+						<td style="text-align:left"><button data-bind="click: dEdit.currentSpec.unitList.selectionManager.joinDown, enable: dEdit.currentSpec.unitList.selectionManager.items().length > 1">Join down</button></td>
+					</tr>
+					<tr>
+						<td colspan="2" style="text-align:center"><button style="width:100%" data-bind="click: function(){dEdit.currentSpec.unitList.selectionManager.expandWithSymmetry(model.dEdit.symmetryTwins.unit);}, enable: dEdit.sym.canGenerateTwins">Generate symmetry twins</button></td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<div data-bind="visible: dEdit.display.secondary.unitDetailTabs.tabs()[1].isSelected">
+			<div class="dEdit_itemTools">
+				<select style="width:100%" data-bind="options: dEdit.unitTools.tools, optionsText: function(item) { return item.label; }, value: dEdit.unitTools.selectedType"></select>
+				<div class="dEdit_note" data-bind="text: dEdit.unitTools.selectedType().author"></div>
+				<div class="dEdit_note" data-bind="text: dEdit.unitTools.selectedType().description"></div>
+				<div class="dEdit_warn" data-bind="text: dEdit.unitTools.selectedType().warning"></div>
+				<div class="dEdit_note">Tool results and clones are standalone units (twin group linkage is dropped; a twin is first flattened to its own world placement). Re-run "Generate symmetry twins" afterwards if you want a group.</div>
+					<!-- TODO: avoid hard-coded fields-->
+				<table>
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.num_angle">
+						<td><span data-bind="text: dEdit.unitTools.selectedType().activeFields.num_angle"></span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.num_angle"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.num_add">
+						<td><span data-bind="text: dEdit.unitTools.selectedType().activeFields.num_add"></span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.num_add"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.num_mult">
+						<td><span data-bind="text: dEdit.unitTools.selectedType().activeFields.num_add"></span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.num_add"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.num_mean">
+						<td><span data-bind="text: dEdit.unitTools.selectedType().activeFields.num_mean"></span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.num_mean"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.num_sd">
+						<td><span data-bind="text: dEdit.unitTools.selectedType().activeFields.num_sd"></span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.num_sd"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.num_min">
+						<td><span data-bind="text: dEdit.unitTools.selectedType().activeFields.num_min"></span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.num_min"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.num_max">
+						<td><span data-bind="text: dEdit.unitTools.selectedType().activeFields.num_max"></span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.num_max"></input></td>
+					</tr>
+
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.vec_direction">
+						<td><span data-bind="text: dEdit.unitTools.selectedType().activeFields.vec_direction"></span><span class="dEdit_xyz">(x)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_direction[0]"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.vec_direction">
+						<td><span class="dEdit_xyz">(y)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_direction[1]"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.vec_direction">
+						<td><span class="dEdit_xyz">(z)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_direction[2]"></input></td>
+					</tr>
+
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.vec_scaling">
+						<td><span data-bind="text: dEdit.unitTools.selectedType().activeFields.vec_scaling"></span><span class="dEdit_xyz">(x)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_scaling[0]"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.vec_scaling">
+						<td><span class="dEdit_xyz">(y)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_scaling[1]"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.vec_scaling">
+						<td><span class="dEdit_xyz">(z)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_scaling[2]"></input></td>
+					</tr>
+
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.vec_translate">
+						<td><span data-bind="text: dEdit.unitTools.selectedType().activeFields.vec_translate"></span><span class="dEdit_xyz">(x)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_translate[0]"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.vec_translate">
+						<td><span class="dEdit_xyz">(y)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_translate[1]"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.unitTools.selectedType().activeFields.vec_translate">
+						<td><span class="dEdit_xyz">(z)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_translate[2]"></input></td>
+					</tr>
+				</table>
+				<div class="dEdit_note" data-bind="visible: dEdit.currentSpec.unitList.selectionManager.items().length > 1">
+					<span data-bind="text: dEdit.currentSpec.unitList.selectionManager.items().length"></span> units selected. Tools will be applied to all selected units.
+				</div>
+			</div>
+			<div class="dEdit_buttonTable">
+				<table>
+					<tr>
+						<td><button style="width: 100%" data-bind="click: function(){dEdit.currentSpec.unitList.selectionManager.applyToolToAll(model.dEdit.unitTools.getApplicable());}, enable: dEdit.unitTools.isReady">Apply</button></td>
+						<td><button style="width: 100%" data-bind="click: function(){dEdit.currentSpec.unitList.selectionManager.cloneToolToAll(model.dEdit.unitTools.getApplicable());}, enable: dEdit.unitTools.isReady">Clone & Apply</button></td>
+					</tr>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>

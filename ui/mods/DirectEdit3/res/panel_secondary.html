@@ -1,0 +1,16 @@
+<script>
+$(function() {
+	loadHtmlTemplate($("#dEdit_brushDetail"),"coui://ui/mods/DirectEdit3/res/brushDetail.html");
+	loadHtmlTemplate($("#dEdit_metalDetail"),"coui://ui/mods/DirectEdit3/res/metalDetail.html");
+	loadHtmlTemplate($("#dEdit_energyDetail"),"coui://ui/mods/DirectEdit3/res/energyDetail.html");
+	loadHtmlTemplate($("#dEdit_spawnDetail"),"coui://ui/mods/DirectEdit3/res/spawnDetail.html");
+	loadHtmlTemplate($("#dEdit_heightDetail"),"coui://ui/mods/DirectEdit3/res/heightDetail.html");
+	loadHtmlTemplate($("#dEdit_unitDetail"),"coui://ui/mods/DirectEdit3/res/unitDetail.html");
+});
+</script>
+<div id="dEdit_brushDetail" data-bind="visible:  dEdit.display.primary.planetDetailTabs.tabs()[1].isSelected"></div>
+<div id="dEdit_metalDetail" data-bind="visible:  dEdit.display.primary.planetDetailTabs.tabs()[2].isSelected"></div>
+<div id="dEdit_energyDetail" data-bind="visible:  dEdit.display.primary.planetDetailTabs.tabs()[3].isSelected"></div>
+<div id="dEdit_spawnDetail" data-bind="visible:  dEdit.display.primary.planetDetailTabs.tabs()[4].isSelected"></div>
+<div id="dEdit_heightDetail" data-bind="visible:  dEdit.display.primary.planetDetailTabs.tabs()[5].isSelected"></div>
+<div id="dEdit_unitDetail" data-bind="visible:  dEdit.display.primary.planetDetailTabs.tabs()[6].isSelected"></div>

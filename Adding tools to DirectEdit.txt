@@ -1,13 +1,148 @@
+========================================================================
+DIRECT EDIT 3 - SYMMETRY SYSTEM
+========================================================================
+
+Direct Edit 3 tracks the symmetry system in live build 124755. The engine now
+models a planet symmetry as an ordered set of world-space isometries
+G_0 = I, G_1, ... , G_{n-1} (all fixing the planet centre) - see
+libs/planet/symmetry.h (class SymmetryOp). A "lead" object in slot 0 has a twin
+in slot k given by G_k applied to the lead.
+
+Serialization (in the nested "planet" object of a .pas):
+    symmetryType      scope  : "none" / "terrain" / "terrain and CSG"
+                               (kept for back-compat; "terrain" = heightfield
+                               only, "terrain and CSG" = objects twinned too)
+    symmetryGeometry  new    : "line" / "antipodal" / "point axis" /
+                               "rotational" / "dihedral" / "dihedral mirrored"
+    symmetryFold      new    : n (default 2; used by rotational/dihedral)
+    symmetricalTerrain, symmetricalHeightAdjustments, symmetricalCsg,
+    symmetricalFeatures, symmetricalMetal, symmetricalStarts
+                      new    : independent switches controlling what mirrors
+
+The Planet tab exposes Geometry, Fold (rotational/dihedral), and independent
+scope switches for terrain, height adjustments, CSG + units, features,
+metal + energy, and start spots. Point axis is the engine's fixed half-turn
+about X; there is no per-map symmetryAxis field. Geometry "none" turns the
+symmetry scopes off while retaining the selected geometry.
+
+Geometry -> SymmetryOp kind and orbit size (count):
+    line              reflection across Z=0 plane      improper   n=2
+    antipodal         -I, point inversion              improper   n=2
+    point axis        Rot_x(pi), (x,y,z)->(x,-y,-z)   proper     n=2
+    rotational        Rot_z(2*pi*k/n)                  proper     n
+    dihedral          n pole rotations + Rot_x(pi)     proper     2n
+    dihedral mirrored n pole rotations + reflect Z=0   improper south  2n
+
+symmetry.js ports SymmetryOp to JS (verified numerically against the engine:
+applyPos exact for every kind/slot, group closure, det-based isProper, army
+permutation). API:
+    var op = dEdit.currentSymmetryOp();      // from the loaded planet's fields
+    op.count()                               // orbit size (1 == no symmetry)
+    op.active()                              // count > 1
+    op.element(k)                            // G_k as a 3x3 (row-major, M*v)
+    op.isProper(k)                           // det(G_k) > 0
+    op.applyPos(k, [x,y,z])                  // G_k * position
+    op.applyDir(k, [x,y,z])                  // G_k * direction
+    op.applyOrient(k, [x,y,z,w], fallbackUp) // unit orient (proper=rotate,
+                                             //   improper=mirror-flip)
+    op.permuteArmy(army, k)                  // player army cycle by k
+
+"Generate symmetry twins" button (each object category's Properties panel):
+takes the selected object(s) and inserts symmetry copies for the configured
+geometry:
+    Metal / Energy / Spawns : applyPos (spawn rules copied)
+    Height                  : applyPos; turns symmetricalHeightAdjustments
+                              off to avoid the engine mirroring explicit twins again
+    Units                   : applyPos + applyOrient + permuteArmy
+                              (player 0..count-1 cycle by k; docile -1 / hostile
+                              -2 stay put)
+    CSG brushes             : engine twin groups; members share lead components
+                              and use twin_slot for the engine-computed transform
+
+Coincident images are skipped for spots, spawns, height adjustments, and units.
+CSG brushes use engine-convention twin groups (twinId + twin_slot); units use
+(twin_id + twin_slot), with each member storing its real position and orientation.
+The system editor recognizes these groups for selection and editing.
+
+========================================================================
+
 "Tools" in DirectEdit are a kind of function with customizable parameters that
 can be applied to native PA data structures (e.g. brushes, planet specs,
-landing zones, metal spots).
+landing zones, metal spots, height adjustments, units).
 
 To add a tool to DirectEdit, you first need to identify which kind of object
 you'll be modifying and what parameters you want to use. With this information,
 construct an object in the correct format and make an API call to add it to
 the tool list of your choice.
 
-You can find examples of each kind of tool under /DirectEdit/stock_tools.
+The primary panel has one tab per editable category. From left to right:
+
+    Planet   - top-level planet properties (name, mass, biome, seed, etc.)
+    CSG      - custom terrain brushes (planetCSG / source.brushes)
+    Metal    - metal spot positions (metal_spots)
+    Energy   - energy spot positions (energy_spots)
+    Spawns   - landing zones (landing_zones: {list, rules})
+    Height   - height adjustments (planet.heightAdjustments)
+    Units    - pre-placed units (units / source.units)
+    Tools    - whole-planet tools
+
+Each list category (CSG, Metal, Spawns, Height, Units) uses the same generic
+machinery: a WrapperList of item wrappers, a SelectionManager, and a ToolManager.
+Clicking an item opens the secondary panel to edit its Properties or apply Tools.
+
+Object formats handled by each wrapper (see the classes/ folder):
+
+    MetalWrapper   [x, y, z]
+                   used for both metal and energy spots
+    SpawnWrapper   { location:[x,y,z], min, max }   (merged from list + rules)
+    HeightWrapper  { pos:[x,y,z], radius, adjustment, normalizedAdjustment?,
+                     flatness? }
+    UnitWrapper    { pos:[x,y,z], orient:[x,y,z,w], army, unit_spec,
+                     hp_fraction?, twin_id?, twin_slot? }
+    BrushWrapper   { spec, proj, op, position, rotation, scale, height,
+                     transform, twinId?, twin_slot?, ... }
+
+Notes:
+  - Height: if normalizedAdjustment is set (in [-1, 1]), the engine recomputes
+    adjustment = normalizedAdjustment * heightRange on load, overriding a manual
+    adjustment. Clear normalizedAdjustment to edit adjustment directly. The
+    wrapper only writes normalizedAdjustment when it holds a valid number.
+  - Units: orientation works differently from CSG. A brush has no stored
+    orientation quaternion - it is implicitly tangent to the surface plus a
+    scalar spin, so moving a brush re-derives its facing automatically. A unit
+    instead stores a full world-space quaternion "orient" ([x,y,z,w]) where the
+    local +Z axis is "up" (away from planet center), +Y is "forward" and +X is
+    "right". Because of this, the stock unit reflect/rotate tools transform the
+    orientation too, using the same math as the stock system editor:
+      * Rotate about axis - rigidly rotates the unit about the world axis,
+        multiplying orient on the left by the axis-angle quaternion so the whole
+        body turns (position and facing together).
+      * Reflect through plane - mirrors position, then rebuilds orient by
+        reflecting its up + forward axes across the plane and re-orthogonalizing
+        (a direct port of the engine's mirrorOrientationAcrossPlane).
+      * Reflect through center - inverts position through the planet center and
+        inverts the up + forward axes, then rebuilds a proper right-handed frame.
+    army and unit_spec are editable in Properties.
+    See the quaternion helpers in math.js (quatZAxis / quatYAxis / quatMul /
+    quatFromAxisAngle / quatFromAxis / buildUnitOrient), which replicate zu::Quat.
+
+Registration API calls (see api.js):
+
+    dEdit.api.registerBrushTool(tool)    // CSG
+    dEdit.api.registerMetalTool(tool)
+    dEdit.api.registerEnergyTool(tool)
+    dEdit.api.registerSpawnTool(tool)
+    dEdit.api.registerHeightTool(tool)
+    dEdit.api.registerUnitTool(tool)
+    dEdit.api.registerPlanetTool(tool)
+
+The object passed to a list tool's applyTo() is the wrapper's getWritable()
+output (the formats above), and the returned object is fed back into a new
+wrapper of the same type. So a Spawn/Height tool operates on ".location"/".pos"
+respectively; a Unit tool operates on ".pos" (and may touch orient/army/etc).
+
+You can find examples of each kind of tool under
+/ui/mods/DirectEdit3/stock_tools.
 You can also reference this example code, which adds a planet tool:
 
 dEdit.api.registerPlanetTool(

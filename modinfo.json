@@ -2,11 +2,11 @@
     "context": "client",
     "identifier": "com.pa.guest.DirectEdit",
     "display_name": "Direct Edit 2, More Edit",
-    "description": "*IN ALPHA* A precise and unrestricted interface for system editing. Made by Guest, updated by Ferretmaster, distributed by WPMarshall. WARNING - BACK UP YOUR SYSTEMS! Some bugs may cause planet systems to be destroyed/rewritten/overwritten! Use at own risk as the mod was never 'completed'!",
-    "author": "Guest, WPMarshall",
-    "version": "1.1.0",
-    "build": "124638",
-    "date": "2026-05-02",
+    "description": "A precise and unrestricted interface for system editing. Made by Guest, updated by Ferretmaster  and NikolaMX. WARNING - BACK UP YOUR SYSTEMS! Use at own risk!",
+    "author": "Guest, WPMarshall, NikolaMX",
+    "version": "1.3",
+    "build": "124755",
+    "date": "2026-12-22",
     "signature": "not yet implemented",
     "forum": "https://forums.uberent.com/threads/wip-directedit.67763/",
     "category": [
@@ -17,55 +17,70 @@
     ],
     "scenes": {
         "system_editor": [
-            "coui://ui/mods/DirectEdit/init.js",
-            "coui://ui/mods/DirectEdit/math.js",
+            "coui://ui/mods/DirectEdit3/init.js",
+            "coui://ui/mods/DirectEdit3/math.js",
+            "coui://ui/mods/DirectEdit3/symmetry.js",
+
+            "coui://ui/mods/DirectEdit3/classes/BrushWrapper.js",
+            "coui://ui/mods/DirectEdit3/classes/MetalWrapper.js",
+            "coui://ui/mods/DirectEdit3/classes/SpawnWrapper.js",
+            "coui://ui/mods/DirectEdit3/classes/HeightWrapper.js",
+            "coui://ui/mods/DirectEdit3/classes/UnitWrapper.js",
+            "coui://ui/mods/DirectEdit3/classes/WrapperList.js",
+            "coui://ui/mods/DirectEdit3/classes/SelectionManager.js",
+            "coui://ui/mods/DirectEdit3/classes/ToolManager.js",
+            "coui://ui/mods/DirectEdit3/classes/TabController.js",
 			
-            "coui://ui/mods/DirectEdit/classes/BrushWrapper.js",
-            "coui://ui/mods/DirectEdit/classes/MetalWrapper.js",
-            "coui://ui/mods/DirectEdit/classes/SpawnWrapper.js",
-            "coui://ui/mods/DirectEdit/classes/WrapperList.js",
-            "coui://ui/mods/DirectEdit/classes/SelectionManager.js",
-            "coui://ui/mods/DirectEdit/classes/ToolManager.js",
-            "coui://ui/mods/DirectEdit/classes/TabController.js",
+            "coui://ui/mods/DirectEdit3/planet.js",
 			
-            "coui://ui/mods/DirectEdit/planet.js",
+            "coui://ui/mods/DirectEdit3/prepUI.js",
+            "coui://ui/mods/DirectEdit3/api.js",
+            "coui://ui/mods/DirectEdit3/symmetry_tools.js",
 			
-            "coui://ui/mods/DirectEdit/prepUI.js",
-            "coui://ui/mods/DirectEdit/api.js",
-			
-            "coui://ui/mods/DirectEdit/res/DirectEdit.css",
-            "coui://ui/mods/DirectEdit/res/panel_main.html",
-            "coui://ui/mods/DirectEdit/res/panel_secondary.html",
-            "coui://ui/mods/DirectEdit/res/planetDetail.html",
-            "coui://ui/mods/DirectEdit/res/brushDetail.html",
-            "coui://ui/mods/DirectEdit/res/metalDetail.html",
-            "coui://ui/mods/DirectEdit/res/spawnDetail.html",
-			
-            "coui://ui/mods/DirectEdit/startUI.js",
+            "coui://ui/mods/DirectEdit3/res/DirectEdit.css",
+            "coui://ui/mods/DirectEdit3/res/panel_main.html",
+            "coui://ui/mods/DirectEdit3/res/panel_secondary.html",
+            "coui://ui/mods/DirectEdit3/res/planetDetail.html",
+            "coui://ui/mods/DirectEdit3/res/brushDetail.html",
+            "coui://ui/mods/DirectEdit3/res/metalDetail.html",
+            "coui://ui/mods/DirectEdit3/res/spawnDetail.html",
+            "coui://ui/mods/DirectEdit3/res/heightDetail.html",
+            "coui://ui/mods/DirectEdit3/res/unitDetail.html",
+
+            "coui://ui/mods/DirectEdit3/startUI.js",
 			
 			
 			
-            "coui://ui/mods/DirectEdit/stock_tools/brush/centerReflect.js",
-            "coui://ui/mods/DirectEdit/stock_tools/brush/rotate.js",
-            "coui://ui/mods/DirectEdit/stock_tools/brush/planeReflect.js",
-            "coui://ui/mods/DirectEdit/stock_tools/brush/addElevation.js",
-            "coui://ui/mods/DirectEdit/stock_tools/brush/multiplyScale.js",
-            "coui://ui/mods/DirectEdit/stock_tools/brush/invert.js",
-            "coui://ui/mods/DirectEdit/stock_tools/brush/randomizePsi.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/brush/centerReflect.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/brush/rotate.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/brush/planeReflect.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/brush/addElevation.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/brush/multiplyScale.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/brush/invert.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/brush/randomizePsi.js",
 			
-            "coui://ui/mods/DirectEdit/stock_tools/metal/centerReflect.js",
-            "coui://ui/mods/DirectEdit/stock_tools/metal/rotate.js",
-            "coui://ui/mods/DirectEdit/stock_tools/metal/planeReflect.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/metal/centerReflect.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/metal/rotate.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/metal/planeReflect.js",
 			
-            "coui://ui/mods/DirectEdit/stock_tools/spawn/centerReflect.js",
-            "coui://ui/mods/DirectEdit/stock_tools/spawn/rotate.js",
-            "coui://ui/mods/DirectEdit/stock_tools/spawn/planeReflect.js",
-			
-            "coui://ui/mods/DirectEdit/stock_tools/planet/resize.js"
+            "coui://ui/mods/DirectEdit3/stock_tools/spawn/centerReflect.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/spawn/rotate.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/spawn/planeReflect.js",
+
+            "coui://ui/mods/DirectEdit3/stock_tools/height/centerReflect.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/height/rotate.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/height/planeReflect.js",
+
+            "coui://ui/mods/DirectEdit3/stock_tools/unit/centerReflect.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/unit/rotate.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/unit/planeReflect.js",
+
+            "coui://ui/mods/DirectEdit3/stock_tools/planet/resize.js",
+            "coui://ui/mods/DirectEdit3/stock_tools/planet/rotateZ.js"
         ]
     },
-    "id": "DirectEdit",
-    "icon": "https://raw.githubusercontent.com/WPMarshall/com.pa.guest.DirectEdit/refs/heads/master/directEdit2.jpg",
+    "id": "DirectEdit3",
+    "icon": "http://i.imgur.com/Dp6p2Gw.jpg",
     "priority": 100,
     "enabled": true,
 	"dependencies": [

@@ -1,0 +1,141 @@
+<div>
+	<table class="dEdit_tabSelect">
+		<tr>
+			<!-- ko foreach: dEdit.display.secondary.energyDetailTabs.tabs -->
+			<td class="dEdit_tab" data-bind="text: label, css: {dEdit_selectedTab: isSelected()}, click: $root.dEdit.display.secondary.energyDetailTabs.selectTab"></td>
+			<!-- /ko -->
+			<td class="dEdit_hide" data-bind="click: dEdit.display.secondary.hide">X</td>
+		</tr>
+	</table>
+	<div class="dEdit_tabContent dEdit_energyBox dEdit_itemDetail">
+		<div data-bind="visible: dEdit.display.secondary.energyDetailTabs.tabs()[0].isSelected">
+			<div class="dEdit_itemProperties">
+				<table data-bind="visible: dEdit.currentSpec.energyList.selectionManager.items().length === 1">
+					<tr>
+						<td>Location<span class="dEdit_xyz">(x)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.currentSpec.energyList.selectionManager.current().location[0]"></input></td>
+					</tr>
+					<tr>
+						<td><span class="dEdit_xyz">(y)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.currentSpec.energyList.selectionManager.current().location[1]"></input></td>
+					</tr>
+					<tr>
+						<td><span class="dEdit_xyz">(z)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.currentSpec.energyList.selectionManager.current().location[2]"></input></td>
+					</tr>
+				</table>
+				<div class="dEdit_note" data-bind="visible: dEdit.currentSpec.energyList.selectionManager.items().length > 1">
+					<span data-bind="text: dEdit.currentSpec.energyList.selectionManager.items().length"></span> energy spots selected. Changes will be applied to all selected energy spots.
+				</div>
+			</div>
+			<div class="dEdit_buttonTable">
+				<table>
+					<tr>
+						<td style="text-align:right"><button data-bind="click: dEdit.currentSpec.energyList.selectionManager.cloneAll">Clone</button></td>
+						<td style="text-align:left"><button data-bind="click: dEdit.currentSpec.energyList.selectionManager.removeAll">Delete</button></td>
+					</tr>
+					<tr>
+						<td style="text-align:right"><button data-bind="click: dEdit.currentSpec.energyList.selectionManager.shiftUpAll">Shift up</button></td>
+						<td style="text-align:left"><button data-bind="click: dEdit.currentSpec.energyList.selectionManager.shiftDownAll">Shift down</button></td>
+					</tr>
+					<tr>
+						<td style="text-align:right"><button data-bind="click: dEdit.currentSpec.energyList.selectionManager.joinUp, enable: dEdit.currentSpec.energyList.selectionManager.items().length > 1">Join up</button></td>
+						<td style="text-align:left"><button data-bind="click: dEdit.currentSpec.energyList.selectionManager.joinDown, enable: dEdit.currentSpec.energyList.selectionManager.items().length > 1">Join down</button></td>
+					</tr>
+					<tr>
+						<td colspan="2" style="text-align:center"><button style="width:100%" data-bind="click: function(){dEdit.currentSpec.energyList.selectionManager.expandWithSymmetry(model.dEdit.symmetryTwins.energy);}, enable: dEdit.sym.canGenerateTwins">Generate symmetry twins</button></td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<div data-bind="visible: dEdit.display.secondary.energyDetailTabs.tabs()[1].isSelected">
+			<div class="dEdit_itemTools">
+				<select style="width:100%" data-bind="options: dEdit.energyTools.tools, optionsText: function(item) { return item.label; }, value: dEdit.energyTools.selectedType"></select>
+				<div class="dEdit_note" data-bind="text: dEdit.energyTools.selectedType().author"></div>
+				<div class="dEdit_note" data-bind="text: dEdit.energyTools.selectedType().description"></div>
+				<div class="dEdit_warn" data-bind="text: dEdit.energyTools.selectedType().warning"></div>
+					<!-- TODO: avoid hard-coded fields-->
+				<table>
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.num_angle">
+						<td><span data-bind="text: dEdit.energyTools.selectedType().activeFields.num_angle"></span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.num_angle"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.num_add">
+						<td><span data-bind="text: dEdit.energyTools.selectedType().activeFields.num_add"></span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.num_add"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.num_mult">
+						<td><span data-bind="text: dEdit.energyTools.selectedType().activeFields.num_add"></span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.num_add"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.num_mean">
+						<td><span data-bind="text: dEdit.energyTools.selectedType().activeFields.num_mean"></span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.num_mean"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.num_sd">
+						<td><span data-bind="text: dEdit.energyTools.selectedType().activeFields.num_sd"></span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.num_sd"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.num_min">
+						<td><span data-bind="text: dEdit.energyTools.selectedType().activeFields.num_min"></span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.num_min"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.num_max">
+						<td><span data-bind="text: dEdit.energyTools.selectedType().activeFields.num_max"></span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.num_max"></input></td>
+					</tr>
+					
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.vec_direction">
+						<td><span data-bind="text: dEdit.energyTools.selectedType().activeFields.vec_direction"></span><span class="dEdit_xyz">(x)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_direction[0]"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.vec_direction">
+						<td><span class="dEdit_xyz">(y)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_direction[1]"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.vec_direction">
+						<td><span class="dEdit_xyz">(z)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_direction[2]"></input></td>
+					</tr>
+					
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.vec_scaling">
+						<td><span data-bind="text: dEdit.energyTools.selectedType().activeFields.vec_scaling"></span><span class="dEdit_xyz">(x)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_scaling[0]"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.vec_scaling">
+						<td><span class="dEdit_xyz">(y)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_scaling[1]"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.vec_scaling">
+						<td><span class="dEdit_xyz">(z)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_scaling[2]"></input></td>
+					</tr>
+					
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.vec_translate">
+						<td><span data-bind="text: dEdit.energyTools.selectedType().activeFields.vec_translate"></span><span class="dEdit_xyz">(x)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_translate[0]"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.vec_translate">
+						<td><span class="dEdit_xyz">(y)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_translate[1]"></input></td>
+					</tr>
+					<tr data-bind="visible: dEdit.energyTools.selectedType().activeFields.vec_translate">
+						<td><span class="dEdit_xyz">(z)</span></td>
+						<td class="dEdit_inputCell"><input type="number" data-bind="valueUpdate: 'afterkeydown', value: dEdit.staticVars.toolFields.vec_translate[2]"></input></td>
+					</tr>
+				</table>
+				<div class="dEdit_note" data-bind="visible: dEdit.currentSpec.energyList.selectionManager.items().length > 1">
+					<span data-bind="text: dEdit.currentSpec.energyList.selectionManager.items().length"></span> energy spots selected. Tools will be applied to all selected energy spots.
+				</div>
+			</div>
+			<div class="dEdit_buttonTable">
+				<table>
+					<tr>
+						<td><button style="width: 100%" data-bind="click: function(){dEdit.currentSpec.energyList.selectionManager.applyToolToAll(model.dEdit.energyTools.getApplicable());}, enable: dEdit.energyTools.isReady">Apply</button></td>
+						<td><button style="width: 100%" data-bind="click: function(){dEdit.currentSpec.energyList.selectionManager.cloneToolToAll(model.dEdit.energyTools.getApplicable());}, enable: dEdit.energyTools.isReady">Clone & Apply</button></td>
+					</tr>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
